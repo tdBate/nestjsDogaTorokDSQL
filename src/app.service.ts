@@ -25,6 +25,12 @@ export async function getSzabadsagok() {
 export async function postSzabadsag(item: Szabadsag) {
   const [results] = await mysqlConnection.execute(
     "INSERT INTO `igenyles` (`id`, `nev`, `kezdoDatum`, `vegDatum`, `fizetett`, `azonosito`, `indoklas`) VALUES (?,?,?,?,?,?,?)",
-    [item.id,item.nev, item.kezdoDatum, item.vegDatum, item.fizetett, item.azonosito, item.indoklas]
+    [await getNextId(),item.nev, item.kezdoDatum, item.vegDatum, item.fizetett, item.azonosito, item.indoklas]
   );
+}
+
+async function getNextId() {
+  const [results] = await mysqlConnection.execute("SELECT * FROM igenyles ORDER BY id DESC LIMIT 1");
+
+  return (results as Szabadsag[])[0].id+1;
 }
