@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import mysql from "mysql2";
+import mysql from "mysql2/promise";
+import { Szabadsag } from './models.js';
 
-const mysqlConnection = mysql.createPool({
+const mysqlConnection = await mysql.createPool({
   host: 'localhost',
   user: 'root',
   password: '',
@@ -14,3 +15,9 @@ export class AppService {
     return 'Hello World!';
   }
 }
+
+export async function getSzabadsagok() {
+    const [results] = await mysqlConnection.execute("SELECT * FROM igenyles");
+
+    return results as Szabadsag[];
+  }

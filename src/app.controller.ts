@@ -1,5 +1,5 @@
 import { Controller, Get, Render } from '@nestjs/common';
-import { AppService } from './app.service.js';
+import { AppService, getSzabadsagok } from './app.service.js';
 
 @Controller()
 export class AppController {
@@ -7,7 +7,9 @@ export class AppController {
 
   @Get()
   @Render('index')
-  getHello() {
+  async getHello() {
+    console.log(await getSzabadsagok())
+
     return {
       title: 'My First NestJS App'
     }
