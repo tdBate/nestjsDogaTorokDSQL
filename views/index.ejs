@@ -11,22 +11,22 @@
 <body>
     <form action="" method="post">
         <label for="nev">Név:</label>
-        <input name="nev" type="text"><br>
+        <input value="<%=locals.nev %>" name="nev" type="text"><br>
 
         <label for="kezdoDatum">Kezdődátum:</label>
-        <input name="kezdoDatum" type="date"><br>
+        <input value="<%=locals.kezdoDatum %>" name="kezdoDatum" type="date"><br>
 
         <label for="vegDatum">Végdátum</label>
-        <input name="vegDatum" type="date"><br>
+        <input value="<%=locals.vegDatum %>" name="vegDatum" type="date"><br>
 
         <label for="fizetet">Fizetett</label>
-        <input name="fizetett" type="checkbox"><br>
+        <input value="<%=locals.fizetett %>" name="fizetett" type="checkbox"><br>
 
         <label for="azonosito">Azonosító</label>
-        <input name="azonosito" type="text"><br>
+        <input value="<%=locals.azonosito %>" name="azonosito" type="text"><br>
 
         <label for="indoklas">Indoklás</label><br>
-        <input type="text" name="indoklas"><br>
+        <input value="<%=locals.indoklas %>" type="text" name="indoklas"><br>
 
         <button type="submit">Elküld</button>
     </form>

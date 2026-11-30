@@ -27,7 +27,13 @@ export class AppController {
     if (!nevRegex.test(body.nev)) {
       return {
         hiba: "Nem helyes a név",
-        data: szabadsagok
+        data: szabadsagok,
+
+        kezdoDatum: body.kezdoDatum,
+        vegDatum: body.vegDatum,
+        fizetett: body.fizetett,
+        azonosito: body.azonosito,
+        indoklas: body.indoklas,
       }
     }
 
@@ -36,22 +42,39 @@ export class AppController {
       if (new Date(body.kezdoDatum) > new Date(body.vegDatum)) {
         return {
           hiba: "A kezdő dátum nem lehet később mint a végső",
-          data: szabadsagok
-        }
-      }} 
-      catch (_) {
-        return {
-          hiba: "A dátum nem valid formátumú",
-          data: szabadsagok
+          data: szabadsagok,
+
+          nev: body.nev,
+          fizetett: body.fizetett,
+          azonosito: body.azonosito,
+          indoklas: body.indoklas,
         }
       }
+    }
+    catch (_) {
+      return {
+        hiba: "A dátum nem valid formátumú",
+        data: szabadsagok,
+
+        nev: body.nev,
+        fizetett: body.fizetett,
+        azonosito: body.azonosito,
+        indoklas: body.indoklas,
+      }
+    }
 
     //fizetett
     const fizetettRegex = /^on$|^off$/;
     if (!nevRegex.test(body.nev)) {
       return {
         hiba: "Nem helyes a fizetett mező",
-        data: szabadsagok
+        data: szabadsagok,
+
+        nev: body.nev,
+        kezdoDatum: body.kezdoDatum,
+        vegDatum: body.vegDatum,
+        azonosito: body.azonosito,
+        indoklas: body.indoklas,
       }
     }
 
@@ -60,7 +83,13 @@ export class AppController {
     if (!alkalmazottIdRegex.test(body.azonosito)) {
       return {
         hiba: "Nem helyes az alkalmazott azonosító",
-        data: szabadsagok
+        data: szabadsagok,
+
+        nev: body.nev,
+        kezdoDatum: body.kezdoDatum,
+        vegDatum: body.vegDatum,
+        fizetett: body.fizetett,
+        indoklas: body.indoklas,
       }
     }
 
@@ -69,10 +98,16 @@ export class AppController {
     if (!indoklasRegex.test(body.indoklas)) {
       return {
         hiba: "Az indoklásnak minimum 30 karakternek kell lennie",
-        data: szabadsagok
+        data: szabadsagok,
+
+        nev: body.nev,
+        kezdoDatum: body.kezdoDatum,
+        vegDatum: body.vegDatum,
+        fizetett: body.fizetett,
+        azonosito: body.azonosito,
       }
     }
-    
+
     const newSzabadsag: Szabadsag = {
       id: 2,
       nev: body.nev,
