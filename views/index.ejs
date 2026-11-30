@@ -1,58 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         Asd
     </title>
-    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
+
 <body>
-    <form action="" method="post">
-        <label for="nev">Név:</label>
-        <input value="<%=locals.nev %>" name="nev" type="text"><br>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 mb-5">
+                <form class="form" action="" method="post">
+                    <label class="form-label" for="nev">Név:</label>
+                    <input class="form-control" value="<%=locals.nev %>" name="nev" type="text"><br>
 
-        <label for="kezdoDatum">Kezdődátum:</label>
-        <input value="<%=locals.kezdoDatum %>" name="kezdoDatum" type="date"><br>
+                    <label class="form-label" for="kezdoDatum">Kezdődátum:</label>
+                    <input class="form-date" value="<%=locals.kezdoDatum %>" name="kezdoDatum" type="date"><br>
 
-        <label for="vegDatum">Végdátum</label>
-        <input value="<%=locals.vegDatum %>" name="vegDatum" type="date"><br>
+                    <label class="form-label" for="vegDatum">Végdátum</label>
+                    <input class="form-date" value="<%=locals.vegDatum %>" name="vegDatum" type="date"><br>
 
-        <label for="fizetet">Fizetett</label>
-        <input
-        <% if (locals.fizetett) {%> checked <%} %>
-        name="fizetett" type="checkbox"><br>
+                    <label class="form-label" for="fizetet">Fizetett</label>
+                    <input class="form-check" <% if (locals.fizetett) {%> checked <%} %>
+                        name="fizetett" type="checkbox">
 
-        <label for="azonosito">Azonosító</label>
-        <input value="<%=locals.azonosito %>" name="azonosito" type="text"><br>
+                        <label class="form-label" for="azonosito">Azonosító</label>
+                        <input class="form-control" value="<%=locals.azonosito %>" name="azonosito" type="text"><br>
 
-        <label for="indoklas">Indoklás</label><br>
-        <input value="<%=locals.indoklas %>" type="text" name="indoklas"><br>
+                        <label class="form-label" for="indoklas">Indoklás</label><br>
+                        <input class="form-control" value="<%=locals.indoklas %>" type="text" name="indoklas"><br>
 
-        <button type="submit">Elküld</button>
-    </form>
+                        <button class="btn btn-primary" type="submit">Elküld</button>
+                </form>
 
-    <div>
-        <% if (locals.hiba) {
-            %> <p><%= locals.hiba %></p> <%
-        } else if (locals.success == true) {
-            %> <p>Sikeres feltöltés</p> <%
-        } %>
+                <div>
+                    <% if (locals.hiba) { %>
+                        <p class="text-danger">
+                            <%= locals.hiba %>
+                        </p>
+                        <% } else if (locals.success==true) { %>
+                            <p class="text-success">Sikeres feltöltés</p>
+                            <% } %>
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <table class="table">
+                    <% data.forEach((item)=> {
+                        %> <tr>
+                            <td>
+                                <%= item.id %>
+                            </td>
+                            <td>
+                                <%= item.nev %>
+                            </td>
+                            <td>
+                                <%= item.kezdoDatum.toLocaleDateString("hu-HU") %>
+                            </td>
+                            <td>
+                                <%= item.vegDatum.toLocaleDateString("hu-HU") %>
+                            </td>
+                            <td>
+                                <%= item.fizetett==1?"igen":"nem" %>
+                            </td>
+                            <td>
+                                <%= item.azonosito %>
+                            </td>
+                            <td>
+                                <%= item.indoklas %>
+                            </td>
+                        </tr>
+                        <% }) %>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <table>
-          <% data.forEach((item)=> {
-            %> <tr>
-                <td><%= item.id %></td>
-                <td><%= item.nev %></td>
-                <td><%= item.kezdoDatum.toLocaleDateString("hu-HU") %></td>
-                <td><%= item.vegDatum.toLocaleDateString("hu-HU") %></td>
-                <td><%= item.fizetett %></td>
-                <td><%= item.azonosito %></td>
-                <td><%= item.indoklas %></td>
-            </tr> <%
-          }) %>
-    </table>
+
+
+
+
 </body>
+
 </html>
