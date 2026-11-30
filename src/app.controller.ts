@@ -20,7 +20,7 @@ export class AppController {
   @Render("index")
   async postIndex(@Body() body: SzabadsagDto) {
     console.log(body)
-    const szabadsagok = await getSzabadsagok();
+    let szabadsagok = await getSzabadsagok();
 
     //nev
     const nevRegex = /[a-zA-z ]+/;
@@ -119,9 +119,10 @@ export class AppController {
     }
 
     await postSzabadsag(newSzabadsag);
-
+    szabadsagok = await getSzabadsagok();
     return {
-      data: szabadsagok
+      data: szabadsagok,
+      success: true,
     }
   }
 }

@@ -20,7 +20,9 @@
         <input value="<%=locals.vegDatum %>" name="vegDatum" type="date"><br>
 
         <label for="fizetet">Fizetett</label>
-        <input value="<%=locals.fizetett %>" name="fizetett" type="checkbox"><br>
+        <input
+        <% if (locals.fizetett) {%> checked <%} %>
+        name="fizetett" type="checkbox"><br>
 
         <label for="azonosito">Azonosító</label>
         <input value="<%=locals.azonosito %>" name="azonosito" type="text"><br>
@@ -34,6 +36,8 @@
     <div>
         <% if (locals.hiba) {
             %> <p><%= locals.hiba %></p> <%
+        } else if (locals.success == true) {
+            %> <p>Sikeres feltöltés</p> <%
         } %>
     </div>
 
