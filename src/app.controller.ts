@@ -8,10 +8,10 @@ export class AppController {
   @Get()
   @Render('index')
   async getHello() {
-    console.log(await getSzabadsagok())
+    const szabadsagok = await getSzabadsagok();
 
     return {
-      title: 'My First NestJS App'
+      data: szabadsagok
     }
   }
 }

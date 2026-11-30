@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        <%= title %>
+        Asd
     </title>
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1><%= title %></h1>
-    Hello EJS!
+    <table>
+          <% data.forEach((item)=> {
+            %> <tr>
+                <td><%= item.id %></td>
+                <td><%= item.nev %></td>
+                <td><%= item.kezdoDatum.toLocaleDateString("hu-HU") %></td>
+                <td><%= item.vegDatum.toLocaleDateString("hu-HU") %></td>
+                <td><%= item.fizetett %></td>
+                <td><%= item.azonosito %></td>
+                <td><%= item.indoklas %></td>
+            </tr> <%
+          }) %>
+    </table>
 </body>
 </html>
