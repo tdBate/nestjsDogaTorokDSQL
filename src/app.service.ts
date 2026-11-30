@@ -17,7 +17,14 @@ export class AppService {
 }
 
 export async function getSzabadsagok() {
-    const [results] = await mysqlConnection.execute("SELECT * FROM igenyles");
+  const [results] = await mysqlConnection.execute("SELECT * FROM igenyles");
 
-    return results as Szabadsag[];
-  }
+  return results as Szabadsag[];
+}
+
+export async function postSzabadsag(item: Szabadsag) {
+  const [results] = await mysqlConnection.execute(
+    "INSERT INTO `igenyles` (`id`, `nev`, `kezdoDatum`, `vegDatum`, `fizetett`, `azonosito`, `indoklas`) VALUES (?,?,?,?,?,?,?)",
+    [item.id,item.nev, item.kezdoDatum, item.vegDatum, item.fizetett, item.azonosito, item.indoklas]
+  );
+}
